@@ -104,7 +104,7 @@ $env:PATH = "<VS>\VC\Tools\MSVC\<version>\bin\Hostx64\x64;$env:PATH"   # clang_r
 cargo +nightly fuzz run par2_names -- -max_total_time=60
 ```
 
-Cibles : `par2_names`, `sfv_text`, `names`. Le workflow **Fuzz** les lance chacune toutes les semaines et à la demande.
+Cibles : `par2_names`, `sfv_text`, `names`. Le workflow **Fuzz** les lance chacune toutes les semaines et à la demande, sur l'image `windows-2022` : la DLL AddressSanitizer de Visual Studio 2026 n'a pas des fonctions dont libFuzzer a besoin (`__sanitizer_weak_hook_memcmp`), donc utilise aussi les outils de build de Visual Studio 2022 en local.
 
 ### Captures d'écran
 
