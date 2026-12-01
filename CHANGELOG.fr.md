@@ -6,6 +6,10 @@ Toutes les modifications notables du projet sont documentées ici. Le format sui
 
 ## [Non publié]
 
+### Modifié
+
+- Dépendances : `toml` 1.2.2, `keyring-core` 1.1.0, `trash` 5.4.0.
+
 ## [1.5.1] - 2026-11-26
 
 Les réglages s'enregistrent de nouveau quand le dossier surveillé est indisponible.

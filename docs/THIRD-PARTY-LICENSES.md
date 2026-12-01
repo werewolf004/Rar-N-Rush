@@ -94,7 +94,7 @@ recréation de l'algorithme de compression RAR interdite.
 | `indexmap` | 2.14.2 | Apache-2.0 OR MIT | [link](https://github.com/indexmap-rs/indexmap) |
 | `itertools` | 0.15.0 | MIT OR Apache-2.0 | [link](https://github.com/rust-itertools/itertools) |
 | `keyboard-types` | 0.8.3 | MIT OR Apache-2.0 | [link](https://github.com/rust-windowing/keyboard-types) |
-| `keyring-core` | 1.0.1 | MIT OR Apache-2.0 | [link](https://github.com/open-source-cooperative/keyring-core.git) |
+| `keyring-core` | 1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/open-source-cooperative/keyring-core.git) |
 | `khronos-egl` | 6.0.0 | MIT/Apache-2.0 | [link](https://github.com/timothee-haudebourg/khronos-egl) |
 | `kurbo` | 0.13.1 | Apache-2.0 OR MIT | [link](https://github.com/linebender/kurbo) |
 | `libc` | 0.2.191 | MIT OR Apache-2.0 | [link](https://github.com/rust-lang/libc) |
@@ -174,14 +174,14 @@ recréation de l'algorithme de compression RAR interdite.
 | `time-core` | 0.1.9 | MIT OR Apache-2.0 | [link](https://github.com/time-rs/time) |
 | `time-macros` | 0.2.32 | MIT OR Apache-2.0 | [link](https://github.com/time-rs/time) |
 | `tinystr` | 0.8.5 | Unicode-3.0 | [link](https://github.com/unicode-org/icu4x) |
-| `toml` | 1.2.1+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
+| `toml` | 1.2.2+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
 | `toml_datetime` | 1.1.3+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
-| `toml_parser` | 1.1.5+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
+| `toml_parser` | 1.1.7+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
 | `toml_writer` | 1.2.0+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
 | `tracing` | 0.1.44 | MIT | [link](https://github.com/tokio-rs/tracing) |
 | `tracing-attributes` | 0.1.31 | MIT | [link](https://github.com/tokio-rs/tracing) |
 | `tracing-core` | 0.1.36 | MIT | [link](https://github.com/tokio-rs/tracing) |
-| `trash` | 5.3.0 | MIT | [link](https://github.com/ArturKovacs/trash) |
+| `trash` | 5.4.0 | MIT | [link](https://github.com/ArturKovacs/trash) |
 | `tray-icon` | 0.26.1 | MIT OR Apache-2.0 | [link](https://github.com/tauri-apps/tray-icon) |
 | `type-map` | 0.5.1 | MIT/Apache-2.0 | [link](https://github.com/kardeiz/type-map) |
 | `unicase` | 2.10.0 | MIT OR Apache-2.0 | [link](https://github.com/seanmonstar/unicase) |
