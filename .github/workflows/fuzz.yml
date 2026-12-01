@@ -20,7 +20,10 @@ env:
 jobs:
   fuzz:
     name: Fuzz ${{ matrix.target }}
-    runs-on: windows-latest
+    # windows-latest now ships Visual Studio 2026, whose AddressSanitizer
+    # runtime lacks the hooks libFuzzer looks up (__sanitizer_weak_hook_memcmp):
+    # the target stops before running. The Visual Studio 2022 image still works.
+    runs-on: windows-2022
     strategy:
       fail-fast: false
       matrix:
