@@ -21,9 +21,9 @@ path = "src/main.rs"
 
 [dependencies]
 crc32fast = "1"
-eframe = "0.37"
-egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
-egui_extras = "0.37"
+eframe = "0.38"
+egui = { version = "0.38", features = ["monochrome_emoji_fonts"] }
+egui_extras = "0.38"
 fs4 = { version = "1.1", default-features = false, features = ["sync"] }
 keyring-core = "1.0.1"
 rfd = "0.18"
@@ -40,7 +40,7 @@ windows-native-keyring-store = { version = "1.1.0", default-features = false }
 windows-registry = "0.6"
 
 [dev-dependencies]
-egui_kittest = { version = "0.37", features = ["wgpu", "snapshot", "eframe"] }
+egui_kittest = { version = "0.38", features = ["wgpu", "snapshot", "eframe"] }
 proptest = { version = "1", default-features = false, features = ["std"] }
 tempfile = "3"
 
