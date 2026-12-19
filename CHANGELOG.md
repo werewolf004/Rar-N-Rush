@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-19
+
 ### Fixed
 
 - The icon in the notification area no longer answered clicks, and its menu did nothing, after the language was changed or a tray option was turned off and on again while the program was running.
@@ -233,7 +235,8 @@ First public version: the complete processing chain, a quality foundation and th
 
 - `#![forbid(unsafe_code)]` on the whole crate; `unwrap`, `expect` and `panic` are denied outside tests.
 
-[Unreleased]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.4.0...v1.4.1

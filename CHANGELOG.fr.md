@@ -6,6 +6,8 @@ Toutes les modifications notables du projet sont documentées ici. Le format sui
 
 ## [Non publié]
 
+## [1.5.2] - 2026-12-19
+
 ### Corrigé
 
 - L'icône de la zone de notification ne réagissait plus aux clics, et son menu ne faisait plus rien, après un changement de langue ou après avoir désactivé puis réactivé une option de l'icône pendant que le programme tournait.
@@ -233,7 +235,8 @@ Première version publique : toute la chaîne de traitement, des fondations qual
 
 - `#![forbid(unsafe_code)]` sur tout le crate ; `unwrap`, `expect` et `panic` sont interdits hors des tests.
 
-[Non publié]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.5.1...HEAD
+[Non publié]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/werewolf004/Rar-N-Rush/compare/v1.4.0...v1.4.1
