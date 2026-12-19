@@ -6,8 +6,10 @@
 //! [`window_action`], so it is unit-tested without a desktop.
 
 use crate::i18n::Texts;
-use std::sync::mpsc::{self, Receiver};
-use tray_icon::menu::{Menu, MenuEvent, MenuItem, PredefinedMenuItem};
+use crate::sync::lock;
+use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::{Arc, Mutex};
+use tray_icon::menu::{Menu, MenuEvent, MenuId, MenuItem, PredefinedMenuItem};
 use tray_icon::{Icon, MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
 
 /// Size of the icon bitmap given to Windows (scaled down as needed).
@@ -36,6 +38,66 @@ pub enum Request {
     Quit,
 }
 
+/// Where the events of the current icon go.
+///
+/// `tray-icon` keeps the first click handler it is given for the whole life of
+/// the program and ignores the next ones, while the icon is created again each
+/// time the language or the tray options change. So the handlers never change
+/// ([`on_menu`], [`on_icon`]) and look up the current icon here.
+static CURRENT: Mutex<Option<Target>> = Mutex::new(None);
+
+/// Receiver of the events of one icon.
+#[derive(Clone)]
+struct Target {
+    show: MenuId,
+    quit: MenuId,
+    requests: Sender<Request>,
+    wake: Arc<dyn Fn() + Send + Sync>,
+}
+
+/// Passes the request chosen by `pick` to the current icon, if there is one.
+fn forward(pick: impl FnOnce(&Target) -> Option<Request>) {
+    // Copied, so that the lock is not held while `wake` runs.
+    let Some(target) = lock(&CURRENT).clone() else {
+        return;
+    };
+    if let Some(request) = pick(&target) {
+        let _ = target.requests.send(request);
+        (target.wake)();
+    }
+}
+
+/// An item of the icon's menu was chosen.
+fn on_menu(event: &MenuEvent) {
+    forward(|target| {
+        if event.id == target.quit {
+            Some(Request::Quit)
+        } else if event.id == target.show {
+            Some(Request::Show)
+        } else {
+            None
+        }
+    });
+}
+
+/// The mouse did something on the icon: a left click shows the window.
+fn on_icon(event: &TrayIconEvent) {
+    let left_click = matches!(
+        event,
+        TrayIconEvent::Click {
+            button: MouseButton::Left,
+            button_state: MouseButtonState::Up,
+            ..
+        } | TrayIconEvent::DoubleClick {
+            button: MouseButton::Left,
+            ..
+        }
+    );
+    if left_click {
+        forward(|_| Some(Request::Show));
+    }
+}
+
 /// The tray icon. Dropping it removes the icon.
 pub struct Tray {
     _icon: TrayIcon,
@@ -53,40 +115,8 @@ impl Tray {
         menu.append(&PredefinedMenuItem::separator())?;
         menu.append(&quit)?;
 
-        let (tx, requests) = mpsc::channel();
-        let wake = std::sync::Arc::new(wake);
-        {
-            let (tx, wake) = (tx.clone(), wake.clone());
-            let (show_id, quit_id) = (show.id().clone(), quit.id().clone());
-            MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
-                let request = if event.id == quit_id {
-                    Request::Quit
-                } else if event.id == show_id {
-                    Request::Show
-                } else {
-                    return;
-                };
-                let _ = tx.send(request);
-                wake();
-            }));
-        }
-        TrayIconEvent::set_event_handler(Some(move |event: TrayIconEvent| {
-            let left_click = matches!(
-                event,
-                TrayIconEvent::Click {
-                    button: MouseButton::Left,
-                    button_state: MouseButtonState::Up,
-                    ..
-                } | TrayIconEvent::DoubleClick {
-                    button: MouseButton::Left,
-                    ..
-                }
-            );
-            if left_click {
-                let _ = tx.send(Request::Show);
-                wake();
-            }
-        }));
+        MenuEvent::set_event_handler(Some(Arc::new(|event| on_menu(&event))));
+        TrayIconEvent::set_event_handler(Some(|event| on_icon(&event)));
 
         let icon = TrayIconBuilder::new()
             .with_menu(Box::new(menu))
@@ -98,6 +128,13 @@ impl Tray {
                 ICON_SIZE,
             )?)
             .build()?;
+        let (tx, requests) = mpsc::channel();
+        *lock(&CURRENT) = Some(Target {
+            show: show.id().clone(),
+            quit: quit.id().clone(),
+            requests: tx,
+            wake: Arc::new(wake),
+        });
         Ok(Self {
             _icon: icon,
             requests,
@@ -112,9 +149,8 @@ impl Tray {
 
 impl Drop for Tray {
     fn drop(&mut self) {
-        // The handlers hold a sender and the repaint callback: release them.
-        MenuEvent::set_event_handler(None::<fn(MenuEvent)>);
-        TrayIconEvent::set_event_handler(None::<fn(TrayIconEvent)>);
+        // Releases the sender and the repaint callback.
+        *lock(&CURRENT) = None;
     }
 }
 
@@ -176,6 +212,62 @@ mod tests {
             close_to_tray: true,
             ..WindowInput::default()
         }
+    }
+
+    /// Makes `show` / `quit` the menu of the current icon, as `Tray::new` does.
+    fn connect(show: &str, quit: &str) -> Receiver<Request> {
+        let (tx, rx) = mpsc::channel();
+        *lock(&CURRENT) = Some(Target {
+            show: MenuId::new(show),
+            quit: MenuId::new(quit),
+            requests: tx,
+            wake: Arc::new(|| {}),
+        });
+        rx
+    }
+
+    fn choose(id: &str) {
+        on_menu(&MenuEvent { id: MenuId::new(id) });
+    }
+
+    fn click(button: MouseButton) {
+        on_icon(&TrayIconEvent::Click {
+            id: tray_icon::TrayIconId::new("icon"),
+            position: tray_icon::dpi::PhysicalPosition::default(),
+            rect: tray_icon::Rect::default(),
+            button,
+            button_state: MouseButtonState::Up,
+        });
+    }
+
+    /// The icon is created again when the language or the tray options change:
+    /// the new one must answer, not the first one.
+    #[test]
+    fn events_go_to_the_icon_shown_now() {
+        let first = connect("show-1", "quit-1");
+        click(MouseButton::Left);
+        choose("quit-1");
+        assert_eq!(
+            first.try_iter().collect::<Vec<_>>(),
+            [Request::Show, Request::Quit]
+        );
+
+        *lock(&CURRENT) = None; // option turned off
+        click(MouseButton::Left);
+        choose("quit-1");
+        assert_eq!(first.try_iter().count(), 0);
+
+        let second = connect("show-2", "quit-2");
+        click(MouseButton::Left);
+        click(MouseButton::Right); // opens the menu, shows nothing
+        choose("show-2");
+        choose("quit-1"); // an item of the old menu
+        choose("quit-2");
+        assert_eq!(
+            second.try_iter().collect::<Vec<_>>(),
+            [Request::Show, Request::Show, Request::Quit]
+        );
+        *lock(&CURRENT) = None;
     }
 
     #[test]
