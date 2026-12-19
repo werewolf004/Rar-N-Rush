@@ -6,9 +6,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- The icon in the notification area no longer answered clicks, and its menu did nothing, after the language was changed or a tray option was turned off and on again while the program was running.
+
 ### Changed
 
-- Dependencies: `toml` 1.2.3, `keyring-core` 1.1.0, `trash` 5.4.0, `crc32fast` 1.5.6, `serde` 1.0.230 and `pin-project-lite` 0.2.19 (their previous releases were yanked), CI actions `cargo-deny-action` 2.1.5 and `action-gh-release` 3.0.6.
+- Dependencies: `toml` 1.2.3, `keyring-core` 1.1.0, `trash` 5.4.0, `crc32fast` 1.5.6, `tray-icon` 0.28, `serde` 1.0.230 and `pin-project-lite` 0.2.19 (their previous releases were yanked), CI actions `cargo-deny-action` 2.1.5 and `action-gh-release` 3.0.6.
 
 ## [1.5.1] - 2026-11-26
 

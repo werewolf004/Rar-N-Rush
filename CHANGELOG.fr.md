@@ -6,9 +6,13 @@ Toutes les modifications notables du projet sont documentées ici. Le format sui
 
 ## [Non publié]
 
+### Corrigé
+
+- L'icône de la zone de notification ne réagissait plus aux clics, et son menu ne faisait plus rien, après un changement de langue ou après avoir désactivé puis réactivé une option de l'icône pendant que le programme tournait.
+
 ### Modifié
 
-- Dépendances : `toml` 1.2.3, `keyring-core` 1.1.0, `trash` 5.4.0, `crc32fast` 1.5.6, `serde` 1.0.230 et `pin-project-lite` 0.2.19 (leurs versions précédentes ont été retirées), actions CI `cargo-deny-action` 2.1.5 et `action-gh-release` 3.0.6.
+- Dépendances : `toml` 1.2.3, `keyring-core` 1.1.0, `trash` 5.4.0, `crc32fast` 1.5.6, `tray-icon` 0.28, `serde` 1.0.230 et `pin-project-lite` 0.2.19 (leurs versions précédentes ont été retirées), actions CI `cargo-deny-action` 2.1.5 et `action-gh-release` 3.0.6.
 
 ## [1.5.1] - 2026-11-26
 

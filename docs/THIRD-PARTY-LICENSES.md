@@ -112,7 +112,7 @@ recréation de l'algorithme de compression RAR interdite.
 | `miniz_oxide` | 0.8.9 | MIT OR Zlib OR Apache-2.0 | [link](https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide) |
 | `miniz_oxide` | 0.9.1 | MIT OR Zlib OR Apache-2.0 | [link](https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide) |
 | `moxcms` | 0.8.1 | BSD-3-Clause OR Apache-2.0 | [link](https://github.com/awxkee/moxcms.git) |
-| `muda` | 0.21.2 | Apache-2.0 OR MIT | [link](https://github.com/tauri-apps/muda) |
+| `muda` | 0.22.3 | Apache-2.0 OR MIT | [link](https://github.com/tauri-apps/muda) |
 | `naga` | 30.0.2 | MIT OR Apache-2.0 | [link](https://github.com/gfx-rs/wgpu) |
 | `naga-types` | 30.0.2 | MIT OR Apache-2.0 | [link](https://github.com/gfx-rs/wgpu) |
 | `nohash-hasher` | 0.2.0 | Apache-2.0 OR MIT | [link](https://github.com/paritytech/nohash-hasher) |
@@ -182,7 +182,7 @@ recréation de l'algorithme de compression RAR interdite.
 | `tracing-attributes` | 0.1.31 | MIT | [link](https://github.com/tokio-rs/tracing) |
 | `tracing-core` | 0.1.36 | MIT | [link](https://github.com/tokio-rs/tracing) |
 | `trash` | 5.4.0 | MIT | [link](https://github.com/ArturKovacs/trash) |
-| `tray-icon` | 0.26.1 | MIT OR Apache-2.0 | [link](https://github.com/tauri-apps/tray-icon) |
+| `tray-icon` | 0.28.0 | MIT OR Apache-2.0 | [link](https://github.com/tauri-apps/tray-icon) |
 | `type-map` | 0.5.1 | MIT/Apache-2.0 | [link](https://github.com/kardeiz/type-map) |
 | `unicase` | 2.10.0 | MIT OR Apache-2.0 | [link](https://github.com/seanmonstar/unicase) |
 | `unicode-general-category` | 1.1.0 | Apache-2.0 | [link](https://github.com/yeslogic/unicode-general-category) |
