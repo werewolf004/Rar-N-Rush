@@ -937,12 +937,15 @@ fn a_newer_release_is_announced_once() {
 fn no_banner_when_up_to_date() {
     let (_demo, store, mut h, fake, calls) = update_harness(true, concat!("v", env!("CARGO_PKG_VERSION")));
     step_until(&mut h, |_| *calls.lock().unwrap() == 1);
+    // The file may be being replaced at the very moment it is read: try again.
     step_until(&mut h, |_| {
-        store.load_settings().unwrap().last_update_check.is_some()
+        store.load_settings().is_ok_and(|s| s.last_update_check.is_some())
     });
     frames(&mut h, 5);
     assert!(h.query_by_label("See the release").is_none());
-    assert!(fake.shown.lock().unwrap().is_empty());
+    // The demo sets may send their own notifications meanwhile.
+    let shown = fake.shown.lock().unwrap().clone();
+    assert!(shown.iter().all(|(title, _)| title != "Rar N Rush"), "{shown:?}");
 }
 
 #[test]
