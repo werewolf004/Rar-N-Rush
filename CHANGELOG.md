@@ -12,6 +12,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- `egui` 0.38: slightly more space between the lines of the list and the log; the column lines of the list stop at its last row.
 - Dependencies: `toml` 1.2.3, `keyring-core` 1.1.0, `trash` 5.4.0, `crc32fast` 1.5.6, `tray-icon` 0.28, `serde` 1.0.230 and `pin-project-lite` 0.2.19 (their previous releases were yanked), CI actions `cargo-deny-action` 2.1.5 and `action-gh-release` 3.0.6.
 
 ## [1.5.1] - 2026-11-26

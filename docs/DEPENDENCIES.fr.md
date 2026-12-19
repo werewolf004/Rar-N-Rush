@@ -2,7 +2,7 @@
 
 [English](DEPENDENCIES.md) · **Français**
 
-Chaque dépendance directe est listée ci-dessous avec la raison de sa présence. La liste complète des 233 crates compilés dans le binaire, avec leurs licences, est générée dans [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) (`python scripts/third-party.py`).
+Chaque dépendance directe est listée ci-dessous avec la raison de sa présence. La liste complète des 234 crates compilés dans le binaire, avec leurs licences, est générée dans [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) (`python scripts/third-party.py`).
 
 Règles appliquées aux dépendances :
 
@@ -15,9 +15,9 @@ Règles appliquées aux dépendances :
 
 | Crate | Version | Licence | Rôle |
 |---|---|---|---|
-| [`eframe`](https://crates.io/crates/eframe) | 0.37 | MIT OR Apache-2.0 | Fenêtre native, rendu et boucle d'événements pour egui. |
-| [`egui`](https://crates.io/crates/egui) | 0.37 | MIT OR Apache-2.0 | Interface graphique en mode immédiat. Fonctionnalité activée : `monochrome_emoji_fonts`, pour que les icônes s'affichent à l'identique sur toutes les machines. |
-| [`egui_extras`](https://crates.io/crates/egui_extras) | 0.37 | MIT OR Apache-2.0 | Tableau redimensionnable des jeux de fichiers. |
+| [`eframe`](https://crates.io/crates/eframe) | 0.38 | MIT OR Apache-2.0 | Fenêtre native, rendu et boucle d'événements pour egui. |
+| [`egui`](https://crates.io/crates/egui) | 0.38 | MIT OR Apache-2.0 | Interface graphique en mode immédiat. Fonctionnalité activée : `monochrome_emoji_fonts`, pour que les icônes s'affichent à l'identique sur toutes les machines. |
+| [`egui_extras`](https://crates.io/crates/egui_extras) | 0.38 | MIT OR Apache-2.0 | Tableau redimensionnable des jeux de fichiers. |
 | [`rfd`](https://crates.io/crates/rfd) | 0.18 | MIT | Sélecteurs natifs Windows de dossier et de fichier. |
 | [`unrar`](https://crates.io/crates/unrar) | 0.5.8 (corrigé) | MIT OR Apache-2.0 ; embarque UnRAR (licence UnRAR) | Extraction RAR avec la bibliothèque officielle UnRAR. Copie embarquée dans `vendor/unrar` avec un correctif de sécurité mémoire, voir [vendor/unrar/PATCHES.md](../vendor/unrar/PATCHES.md). |
 | [`crc32fast`](https://crates.io/crates/crc32fast) | 1 | MIT OR Apache-2.0 | CRC32 pour la vérification SFV (accéléré SIMD). |
@@ -40,7 +40,7 @@ Utilisées par les tests uniquement ; absentes du binaire.
 | Crate | Version | Licence | Rôle |
 |---|---|---|---|
 | [`tempfile`](https://crates.io/crates/tempfile) | 3 | MIT OR Apache-2.0 | Dossiers temporaires pour les tests, supprimés automatiquement. |
-| [`egui_kittest`](https://crates.io/crates/egui_kittest) | 0.37 | MIT OR Apache-2.0 | Tests d'interface sans fenêtre via l'arbre d'accessibilité, et rendu hors écran des captures de la documentation. |
+| [`egui_kittest`](https://crates.io/crates/egui_kittest) | 0.38 | MIT OR Apache-2.0 | Tests d'interface sans fenêtre via l'arbre d'accessibilité, et rendu hors écran des captures de la documentation. |
 
 ## Dépendances de compilation
 

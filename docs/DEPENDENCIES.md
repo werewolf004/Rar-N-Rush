@@ -2,7 +2,7 @@
 
 **English** · [Français](DEPENDENCIES.fr.md)
 
-Every direct dependency is listed below with the reason it is needed. The complete list of the 233 crates compiled into the release binary, with their licences, is generated in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) (`python scripts/third-party.py`).
+Every direct dependency is listed below with the reason it is needed. The complete list of the 234 crates compiled into the release binary, with their licences, is generated in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) (`python scripts/third-party.py`).
 
 Rules applied to dependencies:
 
@@ -15,9 +15,9 @@ Rules applied to dependencies:
 
 | Crate | Version | Licence | Why |
 |---|---|---|---|
-| [`eframe`](https://crates.io/crates/eframe) | 0.37 | MIT OR Apache-2.0 | Native window, rendering and event loop for egui. |
-| [`egui`](https://crates.io/crates/egui) | 0.37 | MIT OR Apache-2.0 | Immediate-mode GUI. Enabled feature: `monochrome_emoji_fonts`, so the toolbar icons render identically on every machine. |
-| [`egui_extras`](https://crates.io/crates/egui_extras) | 0.37 | MIT OR Apache-2.0 | Resizable table of file sets. |
+| [`eframe`](https://crates.io/crates/eframe) | 0.38 | MIT OR Apache-2.0 | Native window, rendering and event loop for egui. |
+| [`egui`](https://crates.io/crates/egui) | 0.38 | MIT OR Apache-2.0 | Immediate-mode GUI. Enabled feature: `monochrome_emoji_fonts`, so the toolbar icons render identically on every machine. |
+| [`egui_extras`](https://crates.io/crates/egui_extras) | 0.38 | MIT OR Apache-2.0 | Resizable table of file sets. |
 | [`rfd`](https://crates.io/crates/rfd) | 0.18 | MIT | Native Windows folder and file pickers. |
 | [`unrar`](https://crates.io/crates/unrar) | 0.5.8 (patched) | MIT OR Apache-2.0; embeds UnRAR (UnRAR licence) | RAR extraction with the official UnRAR library. Vendored in `vendor/unrar` with a memory-safety fix, see [vendor/unrar/PATCHES.md](../vendor/unrar/PATCHES.md). |
 | [`crc32fast`](https://crates.io/crates/crc32fast) | 1 | MIT OR Apache-2.0 | CRC32 for SFV verification (SIMD-accelerated). |
@@ -40,7 +40,7 @@ Used by the tests only; not shipped in the binary.
 | Crate | Version | Licence | Why |
 |---|---|---|---|
 | [`tempfile`](https://crates.io/crates/tempfile) | 3 | MIT OR Apache-2.0 | Temporary folders for tests, removed automatically. |
-| [`egui_kittest`](https://crates.io/crates/egui_kittest) | 0.37 | MIT OR Apache-2.0 | Headless UI tests through the accessibility tree, and off-screen rendering of the documentation screenshots. |
+| [`egui_kittest`](https://crates.io/crates/egui_kittest) | 0.38 | MIT OR Apache-2.0 | Headless UI tests through the accessibility tree, and off-screen rendering of the documentation screenshots. |
 
 ## Build dependencies
 
