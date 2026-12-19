@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: werewolf004.RarNRush
+PackageVersion: 1.5.2
+MinimumOSVersion: 10.0.17763.0
+InstallerType: msi
+Scope: user
+InstallModes:
+- interactive
+- silent
+- silentWithProgress
+UpgradeBehavior: install
+ProductCode: '{77C71B53-D4BC-4F58-82D3-4D46FAAA2350}'
+ReleaseDate: 2026-12-19
+AppsAndFeaturesEntries:
+- DisplayName: Rar N Rush
+  Publisher: Rar N Rush contributors
+  ProductCode: '{77C71B53-D4BC-4F58-82D3-4D46FAAA2350}'
+  UpgradeCode: '{D56A2825-92AE-42C5-8A0C-EE6C467607DA}'
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/werewolf004/Rar-N-Rush/releases/download/v1.5.2/rar-n-rush-v1.5.2-windows-x64.msi
+  InstallerSha256: 7D20FC74E3A1677FD62C1813DE6606EDFA87F626FF0146D52E9A2C98C5B81489
+ManifestType: installer
+ManifestVersion: 1.28.0
