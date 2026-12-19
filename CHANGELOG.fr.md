@@ -8,7 +8,7 @@ Toutes les modifications notables du projet sont documentées ici. Le format sui
 
 ### Modifié
 
-- Dépendances : `toml` 1.2.2, `keyring-core` 1.1.0, `trash` 5.4.0.
+- Dépendances : `toml` 1.2.3, `keyring-core` 1.1.0, `trash` 5.4.0, `crc32fast` 1.5.6, `serde` 1.0.230 et `pin-project-lite` 0.2.19 (leurs versions précédentes ont été retirées), actions CI `cargo-deny-action` 2.1.5 et `action-gh-release` 3.0.6.
 
 ## [1.5.1] - 2026-11-26
 

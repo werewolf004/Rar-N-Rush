@@ -34,7 +34,7 @@ recréation de l'algorithme de compression RAR interdite.
 | `clipboard-win` | 5.4.3 | BSL-1.0 | [link](https://github.com/DoumanAsh/clipboard-win) |
 | `codespan-reporting` | 0.13.1 | Apache-2.0 | [link](https://github.com/brendanzab/codespan) |
 | `color` | 0.3.3 | Apache-2.0 OR MIT | [link](https://github.com/linebender/color) |
-| `crc32fast` | 1.5.5 | MIT OR Apache-2.0 | [link](https://github.com/srijs/rust-crc32fast) |
+| `crc32fast` | 1.5.6 | MIT OR Apache-2.0 | [link](https://github.com/srijs/rust-crc32fast) |
 | `crossbeam-channel` | 0.5.17 | MIT OR Apache-2.0 | [link](https://github.com/crossbeam-rs/crossbeam) |
 | `crossbeam-utils` | 0.8.23 | MIT OR Apache-2.0 | [link](https://github.com/crossbeam-rs/crossbeam) |
 | `cursor-icon` | 1.2.0 | MIT OR Apache-2.0 OR Zlib | [link](https://github.com/rust-windowing/cursor-icon) |
@@ -125,7 +125,7 @@ recréation de l'algorithme de compression RAR interdite.
 | `parlance` | 0.1.1 | Apache-2.0 OR MIT | [link](https://github.com/linebender/parley) |
 | `peniko` | 0.6.1 | Apache-2.0 OR MIT | [link](https://github.com/linebender/peniko) |
 | `percent-encoding` | 2.3.2 | MIT OR Apache-2.0 | [link](https://github.com/servo/rust-url/) |
-| `pin-project-lite` | 0.2.17 | Apache-2.0 OR MIT | [link](https://github.com/taiki-e/pin-project-lite) |
+| `pin-project-lite` | 0.2.19 | Apache-2.0 OR MIT | [link](https://github.com/taiki-e/pin-project-lite) |
 | `png` | 0.18.1 | MIT OR Apache-2.0 | [link](https://github.com/image-rs/image-png) |
 | `poll-promise` | 0.3.0 | MIT OR Apache-2.0 | [link](https://github.com/EmbarkStudios/poll-promise) |
 | `pollster` | 1.0.1 | Apache-2.0/MIT | [link](https://github.com/zesterer/pollster) |
@@ -150,9 +150,9 @@ recréation de l'algorithme de compression RAR interdite.
 | `rustc-hash` | 2.1.3 | Apache-2.0 OR MIT | [link](https://github.com/rust-lang/rustc-hash) |
 | `scopeguard` | 1.2.0 | MIT OR Apache-2.0 | [link](https://github.com/bluss/scopeguard) |
 | `self_cell` | 1.3.0 | Apache-2.0 OR GPL-2.0-only | [link](https://github.com/Voultapher/self_cell) |
-| `serde` | 1.0.229 | MIT OR Apache-2.0 | [link](https://github.com/serde-rs/serde) |
-| `serde_core` | 1.0.229 | MIT OR Apache-2.0 | [link](https://github.com/serde-rs/serde) |
-| `serde_derive` | 1.0.229 | MIT OR Apache-2.0 | [link](https://github.com/serde-rs/serde) |
+| `serde` | 1.0.230 | MIT OR Apache-2.0 | [link](https://github.com/serde-rs/serde) |
+| `serde_core` | 1.0.230 | MIT OR Apache-2.0 | [link](https://github.com/serde-rs/serde) |
+| `serde_derive` | 1.0.230 | MIT OR Apache-2.0 | [link](https://github.com/serde-rs/serde) |
 | `serde_spanned` | 1.1.3 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
 | `simd-adler32` | 0.3.10 | MIT | [link](https://github.com/mcountryman/simd-adler32) |
 | `skrifa` | 0.44.0 | MIT OR Apache-2.0 | [link](https://github.com/googlefonts/fontations) |
@@ -174,7 +174,7 @@ recréation de l'algorithme de compression RAR interdite.
 | `time-core` | 0.1.9 | MIT OR Apache-2.0 | [link](https://github.com/time-rs/time) |
 | `time-macros` | 0.2.32 | MIT OR Apache-2.0 | [link](https://github.com/time-rs/time) |
 | `tinystr` | 0.8.5 | Unicode-3.0 | [link](https://github.com/unicode-org/icu4x) |
-| `toml` | 1.2.2+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
+| `toml` | 1.2.3+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
 | `toml_datetime` | 1.1.3+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
 | `toml_parser` | 1.1.7+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
 | `toml_writer` | 1.2.0+spec-1.1.0 | MIT OR Apache-2.0 | [link](https://github.com/toml-rs/toml) |
